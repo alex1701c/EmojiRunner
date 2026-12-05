@@ -56,7 +56,7 @@ void EmojiRunner::reloadConfiguration()
 
     globalSearchEnabled = grp.readEntry(Config::GlobalSearch, true);
     tagSearchEnabled = grp.readEntry(Config::SearchByTags, true);
-    descriptionSearchEnabled = grp.readEntry(Config::SearchByDescription, false);
+    descriptionSearchEnabled = grp.readEntry(Config::SearchByDescription, true);
 
     // Items only change in reload config method => read once and reuse
     for (const auto &category : qAsConst(emojiCategories)) {
@@ -135,7 +135,7 @@ void EmojiRunner::run(const KRunner::RunnerContext & /*context*/, const KRunner:
             emitCTRLV();
 
             // Clear the clipboard so the previous content returns
-            QTimer::singleShot(pasteTimeout, this, [this]() {
+            QTimer::singleShot(pasteTimeout, this, []() {
                 QApplication::clipboard()->clear();
             });
         });
